@@ -1,0 +1,842 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>iSlide 改版 SOP — 簡報設計工作手冊</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;900&family=Space+Mono:wght@400;700&family=Noto+Sans+TC:wght@300;400;500;700&display=swap');
+
+  :root {
+    --ink: #0f0e0d;
+    --paper: #f5f0e8;
+    --accent: #c8392b;
+    --accent2: #1a4a8a;
+    --gold: #c9a84c;
+    --muted: #7a7166;
+    --border: #d4cfc5;
+    --step-bg: #1c1c1b;
+    --step-text: #f5f0e8;
+    --code-bg: #0f0e0d;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'Noto Sans TC', sans-serif;
+    font-weight: 400;
+    line-height: 1.7;
+    min-height: 100vh;
+  }
+
+  /* ── HEADER ── */
+  header {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 3rem 4rem 2.5rem;
+    position: relative;
+    overflow: hidden;
+  }
+  header::before {
+    content: 'SOP';
+    position: absolute;
+    right: 3rem;
+    top: 50%;
+    transform: translateY(-50%);
+    font-family: 'Space Mono', monospace;
+    font-size: 9rem;
+    font-weight: 700;
+    color: rgba(255,255,255,0.04);
+    letter-spacing: -6px;
+    line-height: 1;
+    pointer-events: none;
+  }
+  .header-tag {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 0.8rem;
+  }
+  header h1 {
+    font-family: 'Noto Serif TC', serif;
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    font-weight: 900;
+    line-height: 1.15;
+    margin-bottom: 0.6rem;
+  }
+  header h1 span { color: var(--accent); }
+  header p {
+    color: #b0aa9f;
+    font-size: 0.9rem;
+    max-width: 520px;
+  }
+  .header-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    background: var(--accent);
+    color: white;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+    padding: 0.25rem 0.7rem;
+    border-radius: 2px;
+    margin-top: 1rem;
+  }
+
+  /* ── MAIN ── */
+  main {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 3rem 2rem 5rem;
+  }
+
+  /* ── RULE BANNER ── */
+  .rule-banner {
+    background: var(--accent);
+    color: white;
+    padding: 1rem 1.5rem;
+    border-radius: 4px;
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    margin-bottom: 3rem;
+  }
+  .rule-banner .icon { font-size: 1.4rem; flex-shrink: 0; margin-top: 0.1rem; }
+  .rule-banner strong { font-size: 0.95rem; display: block; margin-bottom: 0.2rem; }
+  .rule-banner p { font-size: 0.82rem; opacity: 0.9; }
+
+  /* ── SECTION TITLE ── */
+  .section-title {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    color: var(--muted);
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+  }
+  .section-title::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  /* ── STEPS ── */
+  .steps { display: flex; flex-direction: column; gap: 1.2rem; margin-bottom: 3rem; }
+
+  .step {
+    border: 1.5px solid var(--border);
+    border-radius: 6px;
+    overflow: hidden;
+    transition: border-color 0.2s;
+  }
+  .step:hover { border-color: var(--ink); }
+
+  .step-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem 1.4rem;
+    cursor: pointer;
+    background: white;
+    user-select: none;
+    transition: background 0.15s;
+  }
+  .step-header:hover { background: #faf7f2; }
+
+  .step-num {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem;
+    font-weight: 700;
+    background: var(--ink);
+    color: var(--gold);
+    width: 2rem;
+    height: 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 3px;
+    flex-shrink: 0;
+  }
+
+  .step-label { flex: 1; }
+  .step-label strong {
+    font-size: 0.95rem;
+    font-weight: 700;
+    display: block;
+  }
+  .step-label em {
+    font-style: normal;
+    font-size: 0.78rem;
+    color: var(--muted);
+  }
+
+  .step-tag {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.6rem;
+    padding: 0.2rem 0.5rem;
+    border-radius: 2px;
+    letter-spacing: 0.05em;
+  }
+  .tag-safe { background: #e8f5e9; color: #2e7d32; }
+  .tag-key { background: #fff3e0; color: #e65100; }
+  .tag-auto { background: #e3f2fd; color: #1565c0; }
+
+  .step-chevron {
+    font-size: 0.8rem;
+    color: var(--muted);
+    transition: transform 0.25s;
+  }
+  .step.open .step-chevron { transform: rotate(180deg); }
+
+  .step-body {
+    display: none;
+    padding: 1.2rem 1.4rem 1.4rem;
+    border-top: 1px solid var(--border);
+    background: #fdfcfa;
+  }
+  .step.open .step-body { display: block; }
+
+  .substep {
+    display: flex;
+    gap: 0.8rem;
+    margin-bottom: 0.8rem;
+    align-items: flex-start;
+  }
+  .substep-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--accent);
+    margin-top: 0.55rem;
+    flex-shrink: 0;
+  }
+  .substep p { font-size: 0.88rem; line-height: 1.65; }
+  .substep strong { color: var(--ink); }
+
+  .method-tabs { display: flex; gap: 0.5rem; margin: 1rem 0 0.8rem; flex-wrap: wrap; }
+  .mtab {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.68rem;
+    padding: 0.3rem 0.8rem;
+    border: 1.5px solid var(--border);
+    border-radius: 3px;
+    cursor: pointer;
+    background: white;
+    transition: all 0.15s;
+    letter-spacing: 0.05em;
+  }
+  .mtab.active { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+
+  .method-panel { display: none; }
+  .method-panel.active { display: block; }
+
+  .method-panel ol {
+    list-style: none;
+    counter-reset: method-step;
+  }
+  .method-panel ol li {
+    counter-increment: method-step;
+    display: flex;
+    gap: 0.7rem;
+    margin-bottom: 0.55rem;
+    font-size: 0.86rem;
+    align-items: flex-start;
+  }
+  .method-panel ol li::before {
+    content: counter(method-step);
+    font-family: 'Space Mono', monospace;
+    font-size: 0.6rem;
+    background: var(--accent2);
+    color: white;
+    width: 1.3rem;
+    height: 1.3rem;
+    border-radius: 2px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 0.15rem;
+  }
+
+  .tip-box {
+    background: #fffbf0;
+    border-left: 3px solid var(--gold);
+    padding: 0.7rem 1rem;
+    border-radius: 0 4px 4px 0;
+    margin-top: 0.8rem;
+    font-size: 0.82rem;
+    color: #5a4a1a;
+  }
+  .tip-box strong { color: #7a5a10; }
+
+  .warn-box {
+    background: #fff5f5;
+    border-left: 3px solid var(--accent);
+    padding: 0.7rem 1rem;
+    border-radius: 0 4px 4px 0;
+    margin-top: 0.8rem;
+    font-size: 0.82rem;
+    color: #6b1a1a;
+  }
+
+  /* ── METHOD COMPARISON ── */
+  .method-compare {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+    margin-bottom: 3rem;
+  }
+  @media (max-width: 640px) { .method-compare { grid-template-columns: 1fr; } }
+
+  .method-card {
+    border: 1.5px solid var(--border);
+    border-radius: 6px;
+    overflow: hidden;
+  }
+  .method-card-head {
+    padding: 0.8rem 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+  .mc-A .method-card-head { background: #e8f5e9; }
+  .mc-B .method-card-head { background: #fff3e0; }
+  .mc-C .method-card-head { background: #e3f2fd; }
+  .method-card-head strong {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.75rem;
+  }
+  .method-card-body {
+    padding: 0.9rem 1rem;
+    font-size: 0.8rem;
+    background: white;
+  }
+  .method-card-body p { margin-bottom: 0.4rem; color: var(--muted); }
+  .method-card-body .stars { color: var(--gold); letter-spacing: 0.05em; }
+  .method-card-meta { display: flex; justify-content: space-between; margin-top: 0.6rem; }
+  .meta-pill {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.6rem;
+    padding: 0.15rem 0.4rem;
+    border-radius: 2px;
+    background: var(--paper);
+    border: 1px solid var(--border);
+  }
+
+  /* ── MASTER PROMPT ── */
+  .prompt-box {
+    background: var(--code-bg);
+    color: #e8e3da;
+    border-radius: 8px;
+    overflow: hidden;
+    margin-bottom: 3rem;
+  }
+  .prompt-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.7rem 1.2rem;
+    background: #1c1c1b;
+    border-bottom: 1px solid #333;
+  }
+  .prompt-toolbar span {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--gold);
+    letter-spacing: 0.1em;
+  }
+  .copy-btn {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem;
+    background: var(--accent);
+    color: white;
+    border: none;
+    padding: 0.35rem 0.9rem;
+    border-radius: 3px;
+    cursor: pointer;
+    letter-spacing: 0.05em;
+    transition: background 0.15s;
+  }
+  .copy-btn:hover { background: #a02e22; }
+  .copy-btn.copied { background: #2e7d32; }
+
+  .prompt-content {
+    padding: 1.5rem 1.5rem;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.75rem;
+    line-height: 1.8;
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+  .prompt-content .ph { color: #6cbdf5; }
+  .prompt-content .kw { color: var(--gold); }
+  .prompt-content .cm { color: #6b7e5e; }
+  .prompt-content .rule { color: #f06f8f; }
+
+  /* ── CHECKLIST ── */
+  .checklist {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.5rem;
+    margin-bottom: 3rem;
+  }
+  @media (max-width: 540px) { .checklist { grid-template-columns: 1fr; } }
+
+  .check-item {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    padding: 0.65rem 0.9rem;
+    border: 1.5px solid var(--border);
+    border-radius: 4px;
+    cursor: pointer;
+    background: white;
+    transition: all 0.15s;
+    user-select: none;
+  }
+  .check-item.checked {
+    border-color: #2e7d32;
+    background: #f1f8e9;
+  }
+  .check-box {
+    width: 1.2rem;
+    height: 1.2rem;
+    border: 2px solid var(--border);
+    border-radius: 3px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-size: 0.7rem;
+    transition: all 0.15s;
+  }
+  .check-item.checked .check-box {
+    background: #2e7d32;
+    border-color: #2e7d32;
+    color: white;
+  }
+  .check-text { font-size: 0.82rem; }
+
+  /* ── FOOTER ── */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 1.5rem 2rem;
+    text-align: center;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.62rem;
+    color: var(--muted);
+    letter-spacing: 0.1em;
+    max-width: 960px;
+    margin: 0 auto;
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .step, .method-compare, .checklist, .prompt-box {
+    animation: fadeIn 0.4s ease both;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-tag">Design Workflow · Standard Operating Procedure</div>
+  <h1>iSlide 改版<br><span>工作手冊</span></h1>
+  <p>套用 iSlide 版面設計、保留所有原始內容，並附可重複使用的 Claude Master Prompt。</p>
+  <div class="header-badge">🔒 文字與照片一律保留，不得刪除</div>
+</header>
+
+<main>
+
+  <!-- RULE BANNER -->
+  <div class="rule-banner" style="margin-top:2rem;">
+    <div class="icon">⚠️</div>
+    <div>
+      <strong>鐵則：內容優先於美觀</strong>
+      <p>套用任何 iSlide 版面前，必須先確保所有文字框與圖片已完整備份。改版過程中若有元素消失，立刻回到備份版重做，不要硬改。</p>
+    </div>
+  </div>
+
+  <!-- METHOD COMPARE -->
+  <div class="section-title">改版方法比較</div>
+  <div class="method-compare">
+    <div class="method-card mc-A">
+      <div class="method-card-head">
+        <strong>方法 A — 主題套色</strong>
+      </div>
+      <div class="method-card-body">
+        <p>只換字型與主色，版面結構不動。<br>最安全，最快速。</p>
+        <div class="stars">★★★★★</div>
+        <div class="method-card-meta">
+          <span class="meta-pill">內容風險 極低</span>
+          <span class="meta-pill">耗時 5min</span>
+        </div>
+      </div>
+    </div>
+    <div class="method-card mc-B">
+      <div class="method-card-head">
+        <strong>方法 B — 逐張換版</strong>
+      </div>
+      <div class="method-card-body">
+        <p>從 iSlide 庫拉入新版面，手動貼回內容。視覺改幅最大。</p>
+        <div class="stars">★★★☆☆</div>
+        <div class="method-card-meta">
+          <span class="meta-pill">內容風險 中</span>
+          <span class="meta-pill">耗時 30–90min</span>
+        </div>
+      </div>
+    </div>
+    <div class="method-card mc-C">
+      <div class="method-card-head">
+        <strong>方法 C — Claude 腳本</strong>
+      </div>
+      <div class="method-card-body">
+        <p>上傳原始 .pptx，Claude 提取內容後套入 iSlide 模板結構。</p>
+        <div class="stars">★★★★☆</div>
+        <div class="method-card-meta">
+          <span class="meta-pill">內容風險 低</span>
+          <span class="meta-pill">耗時 15–30min</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- STEPS -->
+  <div class="section-title">完整 SOP 流程</div>
+  <div class="steps">
+
+    <!-- Step 1 -->
+    <div class="step open">
+      <div class="step-header" onclick="toggleStep(this)">
+        <div class="step-num">01</div>
+        <div class="step-label">
+          <strong>備份原始檔案</strong>
+          <em>改版前的保命符</em>
+        </div>
+        <span class="step-tag tag-safe">必做</span>
+        <span class="step-chevron">▼</span>
+      </div>
+      <div class="step-body">
+        <div class="substep">
+          <div class="substep-dot"></div>
+          <p>複製 .pptx 檔案，命名規則：<strong>【原版】客戶名稱_YYYYMMDD.pptx</strong></p>
+        </div>
+        <div class="substep">
+          <div class="substep-dot"></div>
+          <p>用 iSlide「截圖」或 PowerPoint 匯出 PDF，留存每頁原始畫面供對照。</p>
+        </div>
+        <div class="substep">
+          <div class="substep-dot"></div>
+          <p>記錄：<strong>總投影片數、每張有幾個文字框、幾張圖片</strong>，做為最終 QA 的對照清單。</p>
+        </div>
+        <div class="tip-box">
+          <strong>💡 快速截圖技巧：</strong>PowerPoint → 檔案 → 匯出 → 建立 PDF，每頁一圖，最省時。
+        </div>
+      </div>
+    </div>
+
+    <!-- Step 2 -->
+    <div class="step">
+      <div class="step-header" onclick="toggleStep(this)">
+        <div class="step-num">02</div>
+        <div class="step-label">
+          <strong>在 iSlide 選定目標版面</strong>
+          <em>先看樣式，再決定方法</em>
+        </div>
+        <span class="step-tag tag-key">關鍵</span>
+        <span class="step-chevron">▼</span>
+      </div>
+      <div class="step-body">
+        <div class="substep">
+          <div class="substep-dot"></div>
+          <p>開啟 PowerPoint → 頂部選單找 <strong>iSlide 外掛</strong> → 點「主題庫」。</p>
+        </div>
+        <div class="substep">
+          <div class="substep-dot"></div>
+          <p>搜尋關鍵字（如：商業、科技、簡約），篩選出目標風格後，<strong>先按「預覽」確認版面配置</strong>，再決定套用。</p>
+        </div>
+        <div class="substep">
+          <div class="substep-dot"></div>
+          <p>注意該主題的<strong>投影片版型數量</strong>是否涵蓋你簡報中的各種頁面類型（標題頁、內容頁、結尾頁）。</p>
+        </div>
+        <div class="warn-box">
+          ⛔ 不要選「套用並取代全部內容」的選項！只需要套用設計主題（Design Theme），而非內容替換。
+        </div>
+      </div>
+    </div>
+
+    <!-- Step 3 -->
+    <div class="step">
+      <div class="step-header" onclick="toggleStep(this)">
+        <div class="step-num">03</div>
+        <div class="step-label">
+          <strong>套用設計（依方法選擇）</strong>
+          <em>保留內容的正確操作路徑</em>
+        </div>
+        <span class="step-tag tag-key">核心</span>
+        <span class="step-chevron">▼</span>
+      </div>
+      <div class="step-body">
+        <div class="method-tabs">
+          <button class="mtab active" onclick="switchMethod(this,'mA')">方法 A｜主題套色</button>
+          <button class="mtab" onclick="switchMethod(this,'mB')">方法 B｜逐張換版</button>
+          <button class="mtab" onclick="switchMethod(this,'mC')">方法 C｜Claude 腳本</button>
+        </div>
+
+        <div class="method-panel active" id="mA">
+          <ol>
+            <li>iSlide → 主題庫 → 選定主題 → 點「應用」</li>
+            <li>選擇「<strong>僅應用主題色彩與字型</strong>」（不套用版面）</li>
+            <li>iSlide → 設計排版 → 統一字體：選擇主題對應字型</li>
+            <li>iSlide → 設計排版 → 統一配色：套用主題色盤</li>
+            <li>逐張確認文字框、圖片位置未偏移</li>
+          </ol>
+          <div class="tip-box"><strong>適合場景：</strong>客戶要快速換新風格，但版面配置已經 OK，只需改顏色和字型。</div>
+        </div>
+
+        <div class="method-panel" id="mB">
+          <ol>
+            <li>iSlide 主題庫 → 選定主題 → 「新增到幻燈片庫」（<strong>不要直接套用</strong>）</li>
+            <li>在原始檔案旁邊，新開一個空白簡報，從幻燈片庫拖入目標版型</li>
+            <li>逐張從原始簡報<strong>複製文字框與圖片</strong>，貼到新版面的對應位置</li>
+            <li>貼上後使用「選擇性貼上 → 保留來源格式」，確保字型不跑掉</li>
+            <li>重複直到所有頁面完成，再刪除空白頁</li>
+          </ol>
+          <div class="tip-box"><strong>適合場景：</strong>客戶要大幅改版，視覺要有明顯升級感。耗時但效果最好。</div>
+        </div>
+
+        <div class="method-panel" id="mC">
+          <ol>
+            <li>將原始 .pptx 和 iSlide 模板 .pptx 都上傳給 Claude</li>
+            <li>貼上本頁底部的「Claude Master Prompt」</li>
+            <li>Claude 會提取原始內容，分析模板版型，輸出改版後的新 .pptx</li>
+            <li>下載後用 iSlide 微調細節（間距、顏色）</li>
+            <li>QA：對照備份 PDF 逐頁確認內容完整性</li>
+          </ol>
+          <div class="tip-box"><strong>適合場景：</strong>投影片張數多（10張以上），或客戶需要快速交稿。</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Step 4 -->
+    <div class="step">
+      <div class="step-header" onclick="toggleStep(this)">
+        <div class="step-num">04</div>
+        <div class="step-label">
+          <strong>圖片位置修正</strong>
+          <em>版面改變後圖片最容易跑掉</em>
+        </div>
+        <span class="step-tag tag-safe">必做</span>
+        <span class="step-chevron">▼</span>
+      </div>
+      <div class="step-body">
+        <div class="substep">
+          <div class="substep-dot"></div>
+          <p>套版後，先點選每一張圖片，確認<strong>圖片沒有被裁切或縮放變形</strong>。</p>
+        </div>
+        <div class="substep">
+          <div class="substep-dot"></div>
+          <p>若圖片位置跑掉：右鍵 → 大小及位置 → 手動輸入 X、Y 座標，對齊到版面設計的對應區塊。</p>
+        </div>
+        <div class="substep">
+          <div class="substep-dot"></div>
+          <p>使用 iSlide「<strong>對齊工具</strong>」批次對齊多張圖片，效率遠高於手動拖曳。</p>
+        </div>
+        <div class="tip-box">
+          <strong>💡 iSlide 對齊工具路徑：</strong>iSlide → 設計排版 → 矩陣佈局 / 對齊分佈，可同時處理多個元素。
+        </div>
+      </div>
+    </div>
+
+    <!-- Step 5 -->
+    <div class="step">
+      <div class="step-header" onclick="toggleStep(this)">
+        <div class="step-num">05</div>
+        <div class="step-label">
+          <strong>最終 QA 驗收</strong>
+          <em>交稿前的最後防線</em>
+        </div>
+        <span class="step-tag tag-auto">QA</span>
+        <span class="step-chevron">▼</span>
+      </div>
+      <div class="step-body">
+        <div class="substep">
+          <div class="substep-dot"></div>
+          <p><strong>文字完整性：</strong>對照備份 PDF，逐字確認每頁文字無遺漏、無截斷、無亂碼。</p>
+        </div>
+        <div class="substep">
+          <div class="substep-dot"></div>
+          <p><strong>圖片完整性：</strong>確認圖片數量與原版相同，無裁切、無拉伸變形。</p>
+        </div>
+        <div class="substep">
+          <div class="substep-dot"></div>
+          <p><strong>視覺一致性：</strong>所有頁面使用相同字型、一致的顏色系統，無跳色或雜字型。</p>
+        </div>
+        <div class="substep">
+          <div class="substep-dot"></div>
+          <p><strong>播放測試：</strong>F5 全螢幕播放一次，確認動畫轉場正常，無白頁或黑頁。</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- QA CHECKLIST -->
+  <div class="section-title">交稿前核對清單</div>
+  <div class="checklist" id="checklist">
+    <div class="check-item" onclick="toggleCheck(this)">
+      <div class="check-box">✓</div>
+      <span class="check-text">備份原始檔案已儲存（含 PDF 截圖）</span>
+    </div>
+    <div class="check-item" onclick="toggleCheck(this)">
+      <div class="check-box">✓</div>
+      <span class="check-text">所有文字框內容與原版一致</span>
+    </div>
+    <div class="check-item" onclick="toggleCheck(this)">
+      <div class="check-box">✓</div>
+      <span class="check-text">圖片數量與原版相同，無裁切變形</span>
+    </div>
+    <div class="check-item" onclick="toggleCheck(this)">
+      <div class="check-box">✓</div>
+      <span class="check-text">字型統一，無雜字型混入</span>
+    </div>
+    <div class="check-item" onclick="toggleCheck(this)">
+      <div class="check-box">✓</div>
+      <span class="check-text">主題配色一致，無跳色</span>
+    </div>
+    <div class="check-item" onclick="toggleCheck(this)">
+      <div class="check-box">✓</div>
+      <span class="check-text">F5 全螢幕播放測試通過</span>
+    </div>
+    <div class="check-item" onclick="toggleCheck(this)">
+      <div class="check-box">✓</div>
+      <span class="check-text">投影片總數與原版相同</span>
+    </div>
+    <div class="check-item" onclick="toggleCheck(this)">
+      <div class="check-box">✓</div>
+      <span class="check-text">輸出 PDF 給客戶確認最終版</span>
+    </div>
+  </div>
+
+  <!-- MASTER PROMPT -->
+  <div class="section-title">Claude Master Prompt（可直接複製使用）</div>
+  <div class="prompt-box">
+    <div class="prompt-toolbar">
+      <span>MASTER PROMPT · iSlide 改版任務</span>
+      <button class="copy-btn" id="copyBtn" onclick="copyPrompt()">複製 Prompt</button>
+    </div>
+    <div class="prompt-content" id="promptText"><span class="cm"># iSlide 改版任務指令</span>
+
+<span class="kw">你是一位專業簡報設計師，任務是幫客戶用 iSlide 版面改版現有簡報。</span>
+
+<span class="cm">## 🔒 鐵則（絕對不能違反）</span>
+<span class="rule">① 所有原始文字內容一字不得刪除</span>
+<span class="rule">② 所有原始圖片不得刪除，位置須對應到新版面</span>
+<span class="rule">③ 投影片總張數必須與原版相同</span>
+<span class="rule">④ 內容完整性優先於視覺美觀</span>
+
+<span class="cm">## 📁 我提供的檔案</span>
+- 原始簡報：<span class="ph">【原版】客戶名稱.pptx</span>
+- iSlide 目標主題：<span class="ph">主題名稱.pptx</span>（或主題庫中的：<span class="ph">主題名稱</span>）
+
+<span class="cm">## 🎯 改版目標</span>
+- 套用 iSlide 的 <span class="ph">【填入主題名稱】</span> 版面風格
+- 保留所有原始文字與圖片
+- 統一字型為：<span class="ph">【填入字型，例如：思源黑體 / 微軟正黑體】</span>
+- 主題配色：<span class="ph">【填入色系，例如：深藍 + 白 / 主色 #1A4A8A】</span>
+
+<span class="cm">## 🛠️ 請依以下順序執行</span>
+1. 提取原始 .pptx 的每頁內容（文字框清單 + 圖片清單）
+2. 分析 iSlide 模板的版型結構
+3. 將原始內容逐頁對應到新版型
+4. 輸出改版後的 .pptx
+5. 輸出 QA 報告：列出每頁的文字框數、圖片數，對照原版確認無遺漏
+
+<span class="cm">## ✅ 輸出要求</span>
+- 輸出：改版後 .pptx 檔案（可下載）
+- 附：QA 報告表格（原版 vs 新版，每頁元素數量比對）
+- 若有任何元素無法自動對應，請列出並請示我，不要自行刪除</div>
+  </div>
+
+</main>
+
+<footer>
+  iSlide 改版工作手冊 · 簡報設計師 SOP · 每次使用前請先備份原始檔案
+</footer>
+
+<script>
+  function toggleStep(header) {
+    const step = header.parentElement;
+    step.classList.toggle('open');
+  }
+
+  function switchMethod(btn, panelId) {
+    const stepBody = btn.closest('.step-body');
+    stepBody.querySelectorAll('.mtab').forEach(t => t.classList.remove('active'));
+    stepBody.querySelectorAll('.method-panel').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById(panelId).classList.add('active');
+  }
+
+  function toggleCheck(item) {
+    item.classList.toggle('checked');
+  }
+
+  function copyPrompt() {
+    const text = `# iSlide 改版任務指令
+
+你是一位專業簡報設計師，任務是幫客戶用 iSlide 版面改版現有簡報。
+
+## 🔒 鐵則（絕對不能違反）
+① 所有原始文字內容一字不得刪除
+② 所有原始圖片不得刪除，位置須對應到新版面
+③ 投影片總張數必須與原版相同
+④ 內容完整性優先於視覺美觀
+
+## 📁 我提供的檔案
+- 原始簡報：【原版】客戶名稱.pptx
+- iSlide 目標主題：主題名稱.pptx（或主題庫中的：主題名稱）
+
+## 🎯 改版目標
+- 套用 iSlide 的 【填入主題名稱】 版面風格
+- 保留所有原始文字與圖片
+- 統一字型為：【填入字型，例如：思源黑體 / 微軟正黑體】
+- 主題配色：【填入色系，例如：深藍 + 白 / 主色 #1A4A8A】
+
+## 🛠️ 請依以下順序執行
+1. 提取原始 .pptx 的每頁內容（文字框清單 + 圖片清單）
+2. 分析 iSlide 模板的版型結構
+3. 將原始內容逐頁對應到新版型
+4. 輸出改版後的 .pptx
+5. 輸出 QA 報告：列出每頁的文字框數、圖片數，對照原版確認無遺漏
+
+## ✅ 輸出要求
+- 輸出：改版後 .pptx 檔案（可下載）
+- 附：QA 報告表格（原版 vs 新版，每頁元素數量比對）
+- 若有任何元素無法自動對應，請列出並請示我，不要自行刪除`;
+
+    navigator.clipboard.writeText(text).then(() => {
+      const btn = document.getElementById('copyBtn');
+      btn.textContent = '✓ 已複製！';
+      btn.classList.add('copied');
+      setTimeout(() => {
+        btn.textContent = '複製 Prompt';
+        btn.classList.remove('copied');
+      }, 2500);
+    });
+  }
+</script>
+</body>
+</html>
